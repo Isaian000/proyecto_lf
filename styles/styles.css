@@ -1,0 +1,139 @@
+body {
+    background-color: rgb(255, 196, 0);
+}
+
+.login {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    height: 650px;
+    margin: 0 auto;
+    margin-top: 80px;
+    border: 5px solid #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    box-shadow: 0 10px 20px 0 rgb(255, 162, 0), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.sing-in-tittle {
+    font-family:Arial, Helvetica, sans-serif;
+    margin: 0 40px ;
+}
+
+
+.name-txt {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: medium;
+    margin: 30px 40px 0px;
+
+}
+
+.name-input {
+    width: 70%;
+    height: 40px;
+    margin: 0px 40px 0px;
+    padding: 0 10px;
+    border: 2px solid #007504;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-size: 16px;
+}
+
+.lastname-txt {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: medium;
+    margin: 30px 40px 0px;
+}
+
+
+.lastname-input{
+    width: 70%;
+    height: 40px;
+    margin: 0px 40px 0px;
+    padding: 0 10px;
+    border: 2px solid #007504;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-size: 16px;
+}
+
+
+.email-txt {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: medium;
+    margin: 0 40px 0px;
+
+}
+
+.email-input {
+    width: 70%;
+    height: 40px;
+    margin: 0px 40px 0px;
+    padding: 0 10px;
+    border: 2px solid #007504;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-size: 16px;
+}
+
+.password-txt {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: medium;
+    margin: 20px 40px 0px;
+}
+
+.password-input {
+    width: 70%;
+    height: 40px;
+    margin: 0px 40px;
+    padding: 0 10px;
+    border: 2px solid #007504;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-size: 16px;
+}
+
+#togglePassword {
+    margin: -50px 75%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50px;
+    border-color: #007504;
+    background-color: transparent;
+}
+
+.birthday-txt {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: medium;
+    margin: 20px 40px 0px;
+}
+
+.birthday-input {
+    width: 70%;
+    height: 40px;
+    margin: 0px 40px;
+    padding: 0 10px;
+    border: 2px solid #007504;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}   
+
+.submit-buttom {
+    width: 50%;
+    height: 40px;
+    margin: 30px 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007504;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}

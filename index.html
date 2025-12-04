@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <style>
+      .password-field { position: relative; display: flex; align-items: center; }
+      .password-input { width: 100%; box-sizing: border-box; }
+      #message { margin-top:12px; padding:8px; border-radius:4px; display:none; }
+      #message.error { background:#ffe6e6; color:#a00; border:1px solid #f5c2c2; display:block; }
+      #message.success { background:#e6ffea; color:#036; border:1px solid #bde5c8; display:block; }
+    </style>
+</head>
+<body>
+    <div class="login">
+        <div>
+            <form id="loginForm" novalidate>
+                <div class="sing-in-tittle">
+                    <h1>Registrarse</h1>
+                </div>
+
+                <div class="name-txt"><p>Nombre</p></div>
+                <input type="text" id="name" class="name-input" required>
+                
+                <div class="lastname-txt"><p>Apellido</p></div>
+                <input type="text" id="lastName" class="lastname-input">
+
+                <div class="email-txt"><p>Email</p></div>
+                <input type="email" id="email" class="email-input" placeholder="Email" required>
+
+                <div class="password-txt"><p>Contraseña</p></div>
+                <div class="password-field">
+                    <input type="password" id="password" class="password-input" placeholder="Contraseña" required>
+                    
+                </div>
+
+                <div class="birthday-txt"><p>Fecha de Nacimiento</p></div>
+                <input type="date" id="birthday" class="birthday-input" required>
+
+                <input type="submit" class="submit-buttom" value="Crear cuenta">
+            </form>
+
+            <div id="message" role="status" aria-live="polite"></div>
+        </div>
+    </div>
+
+    
+    <script src="../login.js"></script>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const msgBox = document.getElementById('message');
+
+        function showMessage(text, type) {
+            msgBox.innerHTML = text; // Permite las negritas de la fortaleza
+            msgBox.className = type === 'error' ? 'error' : 'success';
+            msgBox.style.display = 'block';
+        }   
+
+        function clearMessage() {
+            msgBox.textContent = '';
+            msgBox.className = '';
+            msgBox.style.display = 'none';
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearMessage();
+
+            const name = document.getElementById('name').value.trim();
+            // 📌 IMPORTANTE: Necesitas este campo en el HTML para la validación
+            const lastName = document.getElementById('lastName').value.trim(); 
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+
+            const emailRes = window.auth && window.auth.validarEmail(email);
+                if (emailRes && emailRes.errorMsg) {
+                    showMessage(emailRes.errorMsg, 'error');
+                    return;
+                }
+
+            // 📌 Llamada correcta con los 3 argumentos
+            const passRes = window.auth && window.auth.validarPassword(name, lastName, password);
+            if (passRes && passRes.errorMsg) {
+                showMessage(passRes.errorMsg, 'error');
+                return;
+            }
+
+            // Si la validación de password es exitosa (PasswordStatus = true)
+            showMessage(`Contraseña **${passRes.strength}**, Cuenta creada con éxito`, 'success')
+    });
+</script>
+</body>
+</html>
